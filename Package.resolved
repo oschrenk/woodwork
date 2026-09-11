@@ -1,5 +1,5 @@
 {
-  "originHash" : "857b051d2b404b5671c8932daf4a1d3e6c5bcca06afaa961219b5a8f19d1273f",
+  "originHash" : "a231f7ddde761b4f7d2ef45a703d7a7c02ddfd38870b9fcedce403910d5dfbac",
   "pins" : [
     {
       "identity" : "apus",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tomasf/Cadova.git",
       "state" : {
-        "revision" : "df05b090f96265a23bff712b5092096c59dfc9f6",
-        "version" : "0.9.3"
+        "revision" : "a44b88cbf4425812662300767e6847dc2a1f2fe0",
+        "version" : "0.10.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tomasf/Helical.git",
       "state" : {
-        "revision" : "33b758661fe72ce317cbe4c3ce586cd27c7c43a4",
-        "version" : "1.0.4"
+        "revision" : "3c1b0fab766dd1af4f499582dd64923c28b93cff",
+        "version" : "1.0.5"
       }
     },
     {

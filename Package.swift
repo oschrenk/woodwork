@@ -14,9 +14,9 @@ let package = Package(
     ],
     dependencies: [
         // see https://github.com/tomasf/Cadova
-        .package(url: "https://github.com/tomasf/Cadova.git", exact: "0.9.3"),
+        .package(url: "https://github.com/tomasf/Cadova.git", exact: "0.10.0"),
         // see https://github.com/tomasf/Helical
-        .package(url: "https://github.com/tomasf/Helical.git", exact: "1.0.4"),
+        .package(url: "https://github.com/tomasf/Helical.git", exact: "1.0.5"),
     ],
     targets: [
         // Shared modelling library: gear models used for scale and fit-checking,
