@@ -2,7 +2,7 @@ import Cadova
 
 /// A horizontal shelf
 /// Optionally shortened at the front by `frontTrim` to make room for a lip.
-struct Shelf: Shape3D {
+struct Shelf: Geometry3D {
     let width: Double
     let depth: Double
     let thickness: Double

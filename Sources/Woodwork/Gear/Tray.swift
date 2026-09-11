@@ -2,7 +2,7 @@ import Cadova
 
 // A tray with 8mm walls, open at the top.
 // Front and back faces have a stadium-shaped handle cutout near the top.
-public struct Tray: Shape3D {
+public struct Tray: Geometry3D {
     public let width = 380.0
     public let depth = 240.0
     public let height = 40.0

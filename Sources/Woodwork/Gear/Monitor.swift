@@ -5,7 +5,7 @@ import Cadova
 //
 // Local frame: front-left of base at origin, z = 0 at the bottom of the base.
 // Screen faces -y (toward a viewer on the low-y side).
-public struct Monitor: Shape3D {
+public struct Monitor: Geometry3D {
     public let screenWidth: Double     // along x
     public let screenHeight: Double    // along z
     public let screenThickness: Double // along y

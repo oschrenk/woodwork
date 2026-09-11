@@ -6,7 +6,7 @@ import Cadova
 //
 // Local frame: front-left at origin, long side along x, short side along y,
 // thickness along z.
-public struct MagicKeyboard: Shape3D {
+public struct MagicKeyboard: Geometry3D {
     public let width = 279.0
     public let depth = 114.9
     public let height = 10.9

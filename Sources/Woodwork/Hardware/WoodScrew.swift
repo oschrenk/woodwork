@@ -7,7 +7,7 @@ import Helical
 //   • Head: 8mm dia countersunk (90° cone), Phillips drive
 //   • Thread: 4mm major, 2.5mm minor, 1.7mm pitch (~15 TPI, typical wood)
 //   • Tip: tapered conical point
-public struct WoodScrew: Shape3D {
+public struct WoodScrew: Geometry3D {
     public let length: Double
     public let majorDiameter = 4.0
     public let minorDiameter = 2.5

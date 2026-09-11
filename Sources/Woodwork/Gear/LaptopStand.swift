@@ -15,7 +15,7 @@ import Cadova
 //   x — slot length (laptop hinge axis); the stand's long dimension
 //   y — slot arrangement (fins and the slots between them)
 //   z — vertical; z=0 is the underside of the rubber feet
-public struct LaptopStand: Shape3D {
+public struct LaptopStand: Geometry3D {
     // 5.9 in (~150 mm) — the actual UGREEN footprint. Laptops overhang the
     // stand on both sides; the stand only supports them in the middle.
     public let slotLength = 150.0

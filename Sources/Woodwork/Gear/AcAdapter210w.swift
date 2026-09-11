@@ -1,6 +1,6 @@
 import Cadova
 
-public struct AcAdapter210w: Shape3D {
+public struct AcAdapter210w: Geometry3D {
     public let width = 190.0
     public let depth = 86.0
     public let height = 26.0

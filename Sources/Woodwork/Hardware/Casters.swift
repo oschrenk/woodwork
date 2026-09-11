@@ -4,7 +4,7 @@ import Cadova
 // underside of the bottom shelf. A thin rounded-corner rectangle with four
 // screw holes. Modeled with its footprint corner at the origin and its TOP
 // face at z = 0, so it sits flush against the shelf underside.
-public struct CasterPlate: Shape3D {
+public struct CasterPlate: Geometry3D {
     public let width = 33.1     // short side (x)
     public let depth = 39.2     // long side (y)
     public let thickness = 1.3
@@ -46,7 +46,7 @@ public struct CasterPlate: Shape3D {
 // Dimensionally accurate: the base plate, the wheel diameter (32.1 mm), and
 // the overall height (44.5 mm from the top of the plate to the bottom of the
 // wheel). The swivel housing and fork are plausible estimates for looks.
-public struct Caster: Shape3D {
+public struct Caster: Geometry3D {
     public let wheelDiameter = 32.1
     public let totalHeight = 44.5 // top of base plate → bottom of wheel
 

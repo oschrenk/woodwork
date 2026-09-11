@@ -1,6 +1,6 @@
 import Cadova
 
-public struct PiRack: Shape3D {
+public struct PiRack: Geometry3D {
     public let count = 3
     public let baseLift = 11.0
 

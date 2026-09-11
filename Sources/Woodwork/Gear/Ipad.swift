@@ -5,7 +5,7 @@ import Cadova
 //
 // Local frame: front-left at origin, long side along x, short side along y,
 // thickness along z.
-public struct Ipad: Shape3D {
+public struct Ipad: Geometry3D {
     public let width: Double      // along x (long side, 249.7 mm)
     public let depth: Double      // along y (short side, 177.5 mm)
     public let thickness: Double  // along z (5.3 mm)

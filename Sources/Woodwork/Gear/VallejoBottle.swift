@@ -22,7 +22,7 @@ import Cadova
 // is an approximation sampled from Encycolorpedia's RGB swatch — Vallejo does
 // not publish official hex values, so this is a best-effort visual match
 // rather than a spec.
-public struct VallejoBottle: Shape3D {
+public struct VallejoBottle: Geometry3D {
     public let bottleColor: Color
     public let capColor: Color
 

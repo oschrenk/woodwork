@@ -3,7 +3,7 @@ import Cadova
 // A large square wooden box (from cemaco), open at the top. Outer footprint
 // 254 × 254 mm, 102 mm tall. Two opposite faces have a stadium-shaped handle
 // cutout near the top, like the smaller WoodenBox.
-public struct WoodenBoxLarge: Shape3D {
+public struct WoodenBoxLarge: Geometry3D {
     public let width = 254.0  // 10 in (outer)
     public let depth = 254.0  // 10 in (outer)
     public let height = 102.0 // 10 cm (outer)

@@ -3,7 +3,7 @@ import Cadova
 // A symmetric trapezoidal prism: top is `topInset`mm smaller than the bottom in
 // both x and y, with all corners (vertical and horizontal) rounded by `cornerRadius`.
 // Built as the convex hull of 8 corner spheres.
-public struct Ups: Shape3D {
+public struct Ups: Geometry3D {
     public let width = 253.0
     public let depth = 105.0
     public let height = 140.0

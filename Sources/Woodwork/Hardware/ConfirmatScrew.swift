@@ -12,7 +12,7 @@ import Helical
 //   • Thread minor diameter: 3.5mm (the shank without threads)
 //   • Tip lead-in: 5mm tapering from 5mm to 3.5mm dia
 //   • Total length from under-head to tip: 40mm
-public struct ConfirmatScrew: Shape3D {
+public struct ConfirmatScrew: Geometry3D {
     public let length: Double
     public let majorDiameter = 5.0       // thread major / shank
     public let minorDiameter = 3.5       // thread root (shank without threads)

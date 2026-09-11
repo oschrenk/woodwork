@@ -1,6 +1,6 @@
 import Cadova
 
-public struct SwitchFlex: Shape3D {
+public struct SwitchFlex: Geometry3D {
     public let width = 212.9
     public let depth = 99.4
     public let height = 33.5

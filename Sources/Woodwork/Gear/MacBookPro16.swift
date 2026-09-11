@@ -5,7 +5,7 @@ import Cadova
 //
 // Local frame: front-left at origin, long side along x, short side along y,
 // thickness along z.
-public struct MacBookPro16: Shape3D {
+public struct MacBookPro16: Geometry3D {
     public let width: Double      // along x (long side, 355.7 mm)
     public let depth: Double      // along y (short side, 248.1 mm)
     public let thickness: Double  // along z (16.8 mm)

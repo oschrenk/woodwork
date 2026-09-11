@@ -4,7 +4,7 @@ import Foundation
 // 150 mL laboratory wash bottle (LDPE squeeze bottle) — solid silhouette mockup.
 // Body axis runs along z. A single one-piece tube exits the cap, tapers
 // gradually along a 90° bend, and ends in a quick conical jet tip aimed +y.
-public struct WashBottle: Shape3D {
+public struct WashBottle: Geometry3D {
     public let bodyDiameter = 51.0
     public let bodyHeight = 85.8           // straight cylindrical section
     public let bodyTopFillet = 5.0         // rounded shoulder at top of body

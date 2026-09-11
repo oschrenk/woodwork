@@ -10,7 +10,7 @@ import Cadova
 ///
 /// Local frame: origin at the front-left of the desktop footprint, z = 0 at
 /// the floor (under the feet).
-public struct StandingDesk: Shape3D {
+public struct StandingDesk: Geometry3D {
     // Top
     public let topWidth: Double // along x (1397 = 55")
     public let topDepth: Double // along y (711  = 28")

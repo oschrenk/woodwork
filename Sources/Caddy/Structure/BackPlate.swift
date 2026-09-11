@@ -3,7 +3,7 @@ import Cadova
 // Back plate between the side panels, sitting on top of the bottom plate.
 // Has a cable-grommet hole in each lower corner. `grommetClearance` is
 // the gap between each hole edge and the nearest back-plate edges.
-struct BackPlate: Shape3D {
+struct BackPlate: Geometry3D {
     let width: Double
     let thickness: Double
     let height: Double

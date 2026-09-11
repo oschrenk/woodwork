@@ -7,7 +7,7 @@ import Cadova
 /// front edge. Extruded by `thickness` along x.
 /// Optionally extends below z=0 by `skirtHeight` to form a foot that hides the
 /// casters (set `skirtHeight = 0` for a flat-bottomed panel).
-struct SidePanel: Shape3D {
+struct SidePanel: Geometry3D {
     let thickness: Double
     let depth: Double
     let backHeight: Double

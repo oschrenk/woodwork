@@ -1,6 +1,6 @@
 import Cadova
 
-public struct Unas: Shape3D {
+public struct Unas: Geometry3D {
     public let width = 135.0
     public let depth = 129.0
     public let height = 223.7

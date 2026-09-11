@@ -4,7 +4,7 @@ import Cadova
 // footprint 254 × 254 mm, 152.4 mm tall (10 × 10 × 6 in). Like WoodenBoxLarge
 // but taller. Two opposite faces have a stadium-shaped handle cutout near the
 // top.
-public struct WoodenBoxXL: Shape3D {
+public struct WoodenBoxXL: Geometry3D {
     public let width = 254.0    // 10 in (outer)
     public let depth = 254.0    // 10 in (outer)
     public let height = 152.4   // 6 in (outer)

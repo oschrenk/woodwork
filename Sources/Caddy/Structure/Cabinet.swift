@@ -4,7 +4,7 @@ import Cadova
 /// and back kick plates, cross-brace, and front lip — unioned into one solid.
 /// No hardware, gear, or screw holes. Used for the merged `caddy.stl` export.
 /// Placements mirror the frame section of `main.swift`.
-struct Cabinet: Shape3D {
+struct Cabinet: Geometry3D {
     let dims: CaddyDimensions
 
     var body: any Geometry3D {

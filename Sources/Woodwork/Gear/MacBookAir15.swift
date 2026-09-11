@@ -5,7 +5,7 @@ import Cadova
 //
 // Local frame: front-left at origin, long side along x, short side along y,
 // thickness along z. Color defaults to Silver.
-public struct MacBookAir15: Shape3D {
+public struct MacBookAir15: Geometry3D {
     public let width: Double      // along x (long side, 340.4 mm)
     public let depth: Double      // along y (short side, 237.6 mm)
     public let thickness: Double  // along z (11.5 mm)

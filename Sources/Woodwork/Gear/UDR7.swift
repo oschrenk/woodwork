@@ -8,7 +8,7 @@ import Cadova
 // Local frame matches the other gear: the ⌀110 footprint sits front-left at the
 // origin (width along x, depth along y), body extruded up +z. The cylinder is
 // centered within that 110 × 110 footprint. The display faces -y (the "front").
-public struct UDR7: Shape3D {
+public struct UDR7: Geometry3D {
     public let diameter = 110.0
     public let height = 184.1
     public let topFillet = 8.0      // rounded top edge

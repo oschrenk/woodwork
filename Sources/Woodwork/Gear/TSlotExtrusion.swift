@@ -18,7 +18,7 @@ import Cadova
 ///
 /// Local frame: the cross-section is centred on the origin in (x, y); the bar is
 /// extruded along +z by `length`.
-public struct TSlotExtrusion: Shape3D {
+public struct TSlotExtrusion: Geometry3D {
     public var length: Double
 
     public let width: Double          // across flats

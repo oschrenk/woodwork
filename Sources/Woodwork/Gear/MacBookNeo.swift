@@ -5,7 +5,7 @@ import Cadova
 //
 // Local frame: front-left at origin, long side along x, short side along y,
 // thickness along z. Color defaults to the Indigo finish.
-public struct MacBookNeo: Shape3D {
+public struct MacBookNeo: Geometry3D {
     public let width: Double      // along x (long side, 297.5 mm)
     public let depth: Double      // along y (short side, 206.4 mm)
     public let thickness: Double  // along z (12.7 mm)

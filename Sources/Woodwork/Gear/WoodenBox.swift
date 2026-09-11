@@ -2,7 +2,7 @@ import Cadova
 
 // A wooden box (e.g. for pens) with 8mm walls, open at the top.
 // Front and back faces have a stadium-shaped handle cutout near the top.
-public struct WoodenBox: Shape3D {
+public struct WoodenBox: Geometry3D {
     public let width = 254.0   // 10 in
     public let depth = 127.0   // 5 in
     public let height = 105.0 // rounded up from 104.3
