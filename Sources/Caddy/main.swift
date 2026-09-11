@@ -361,7 +361,7 @@ await Model("caddy") {
                 controlX: grommetX, controlY: backPlateInnerY - 10, controlZ: grommetZ - 5,
                 endX: grommetX, endY: backPlateInnerY + t1 + 15, endZ: grommetZ
             )
-        })
+        }, pointing: .negativeY, toward: .direction(.negativeZ))
         .withMaterial(color: .black, metallicness: 0, roughness: 0.4)
         .inPart(gearPart)
 
@@ -424,7 +424,7 @@ await Model("caddy") {
                 controlX: c13CableX0, controlY: c13CableY0, controlZ: c13CableZ0 - 10,
                 endX: c13CableX0, endY: c13CableY0 - 15, endZ: shelf1Z + 3
             )
-        })
+        }, pointing: .negativeY, toward: .direction(.negativeZ))
         .withMaterial(color: Color(hex: "F5F5F5"), metallicness: 0, roughness: 0.4)
         .inPart(gearPart)
 
@@ -463,7 +463,7 @@ await Model("caddy") {
                 controlX: plugCX, controlY: plugCY + 45, controlZ: 100,
                 endX: plugCX, endY: plugCY + 60, endZ: 35
             )
-        })
+        }, pointing: .negativeY, toward: .direction(.negativeZ))
         .withMaterial(color: Color(hex: "F5F5F5"), metallicness: 0, roughness: 0.4)
         .inPart(gearPart)
 
@@ -492,7 +492,7 @@ await Model("caddy") {
                 controlX: plug2CX, controlY: plug2CY + 45, controlZ: 100,
                 endX: plug2CX, endY: plug2CY + 60, endZ: 35
             )
-        })
+        }, pointing: .negativeY, toward: .direction(.negativeZ))
         .withMaterial(color: Color(hex: "2A2A2A"), metallicness: 0, roughness: 0.4)
         .inPart(gearPart)
 
