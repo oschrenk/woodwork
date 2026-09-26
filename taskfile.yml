@@ -81,3 +81,12 @@ tasks:
     desc: Remove the router base's generated models
     cmds:
       - rm -rf Build/RouterBase
+  build:banco:
+    desc: Build and run the banco, producing Build/Banco/banco.3mf
+    cmds:
+      - swift run banco
+  clean:banco:
+    desc: Remove the banco's generated models and cutlist
+    cmds:
+      - rm -rf Build/Banco
+      - rm -f Docs/Banco/Cutlist.md

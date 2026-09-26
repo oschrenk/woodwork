@@ -11,6 +11,7 @@ let package = Package(
         .executable(name: "pila", targets: ["Pila"]),
         .executable(name: "couch", targets: ["Couch"]),
         .executable(name: "routerbase", targets: ["RouterBase"]),
+        .executable(name: "banco", targets: ["Banco"]),
     ],
     dependencies: [
         // see https://github.com/tomasf/Cadova
@@ -51,6 +52,11 @@ let package = Package(
         ),
         .executableTarget(
             name: "RouterBase",
+            dependencies: ["Woodwork", "Cadova", "Helical"],
+            swiftSettings: [.interoperabilityMode(.Cxx)]
+        ),
+        .executableTarget(
+            name: "Banco",
             dependencies: ["Woodwork", "Cadova", "Helical"],
             swiftSettings: [.interoperabilityMode(.Cxx)]
         ),
