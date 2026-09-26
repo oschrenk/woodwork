@@ -69,11 +69,23 @@ Leaning **sangre 1/2"** — the face is smoother, and this cabinet lives indoors
 so the phenolic glue line buys nothing. See the plywood note in `Shopping.md`
 once that exists.
 
-### Fronts — woven rattan
+### Airflow, front and back
 
-The tip-out fronts get **woven rattan** panels set into a plywood or solid-wood
-frame. Shoes want airflow, and a solid front traps damp; the weave solves the
-ventilation problem and the appearance problem at once.
+Shoes want airflow, and a box that is closed on both faces traps damp. The rack
+answers that at both ends.
+
+**Fronts — woven rattan.** The tip-out fronts get **woven rattan** panels set
+into a plywood or solid-wood frame. The weave solves the ventilation problem and
+the appearance problem at once.
+
+**Back — two rails, open between.** The small rack's boxes have no back panel.
+Each box gets two 529 × 150 mm rails instead, one on the floor and one under the
+lid, leaving **112 mm of open back** per box. It costs nothing in stiffness that
+matters: each rail is glued to both side panels along its vertical edges, so each
+still works as its own shear panel, and the back is against a wall where nobody
+sees it. It also saves ply and nests better — see `ShoerackDimensions.backRailHeight`,
+where `nil` closes the back with a single panel again. The big rack keeps full
+back panels for now.
 
 Spanish, in rough order of usefulness at a Guatemalan counter:
 

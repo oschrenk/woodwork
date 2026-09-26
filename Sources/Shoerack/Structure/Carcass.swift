@@ -1,4 +1,5 @@
 import Cadova
+import Woodwork
 
 /// One closed plywood box, built as five separate boards rather than one solid:
 /// top, bottom, two sides, and a set-in back. Each board is its own part in the
@@ -25,13 +26,68 @@ struct Carcass: Geometry3D {
     let row: Int // 1-based position in the stack, picks the tint
     let width: Double
     let hinged: Bool // whether this box gets the tip-out fitting
+    let cutReg: CutRegistry? // collects board sizes for the cutlist and nesting
 
-    init(dims: ShoerackDimensions, name: String, row: Int, width: Double? = nil, hinged: Bool = true) {
+    init(
+        dims: ShoerackDimensions,
+        name: String,
+        row: Int,
+        width: Double? = nil,
+        hinged: Bool = true,
+        cutReg: CutRegistry? = nil
+    ) {
         self.dims = dims
         self.name = name
         self.row = row
         self.width = width ?? dims.carcassWidth
         self.hinged = hinged
+        self.cutReg = cutReg
+    }
+
+    /// Cut names carry the box width, since a 900 box and a 567 box share part
+    /// names but not sizes. Sides are the exception — they are the same board
+    /// whatever the box is wide — so they stay untagged and merge across racks.
+    private var boxTag: String { "(\(fmt(width)) box)" }
+
+    /// The tray boards: uprights across the width, screwed into the channels in
+    /// the two hinge plates, so they swing out with the front and carry the
+    /// shoes. Their thickness is set by the channel.
+    ///
+    /// **Cut to the full clear width, side panel to side panel.** The plates
+    /// each stand 24.5 mm proud of their panel, so the space between them is
+    /// only `innerWidth - 49`, and a board cut to that is right only if the
+    /// channels sit exactly where the model guesses. Cutting to the full width
+    /// leaves 24.5 mm a side to trim off once the fitting is in hand. Long can
+    /// be shortened; short is firewood.
+    ///
+    /// Their depths are **provisional** for the same reason — the channels
+    /// decide where each board lands. Heights and depths are both plain inputs,
+    /// so correcting them is four numbers in `main.swift`.
+    ///
+    /// Drawn standing on the carcass floor, which is where they sit with the
+    /// front closed. Tipped out they rotate with the plate about its pivot.
+    @GeometryBuilder3D
+    private var trayBoards: any Geometry3D {
+        for (index, height) in dims.trayBoardHeights.enumerated()
+            where index < dims.trayBoardDepths.count
+        {
+            Box([innerWidth, dims.trayBoardThickness, height])
+                .translated(
+                    x: dims.t1,
+                    y: dims.trayBoardDepths[index],
+                    z: dims.t1
+                )
+                .recordingCut(
+                    into: cutReg,
+                    name: "Tray board \(fmt(height)) \(boxTag)",
+                    notes: "Full clear width — trim to the hinge channels on fitting"
+                )
+                .inPart(part("Tray board \(index + 1)", tint: 6))
+        }
+    }
+
+    private func fmt(_ v: Double) -> String {
+        v.rounded() == v ? String(Int(v)) : String(format: "%g", v)
     }
 
     /// Clear width inside this box. Both sides are housed between the caps, so
@@ -43,23 +99,60 @@ struct Carcass: Geometry3D {
         let h = dims.carcassHeight
         let depth = dims.outerDepth
 
-        // Full-width lid and floor. These take the screws.
+        // Full-width lid and floor. These take the screws, and they are the
+        // same cut, so both record under one name.
         let cap = Box([width, depth, t])
-        cap.inPart(part("Bottom", tint: 0))
-        cap.translated(z: h - t).inPart(part("Top", tint: 1))
+        cap.recordingCut(into: cutReg, name: "Top / bottom \(boxTag)")
+            .inPart(part("Bottom", tint: 0))
+        cap.translated(z: h - t)
+            .recordingCut(into: cutReg, name: "Top / bottom \(boxTag)")
+            .inPart(part("Top", tint: 1))
 
         // Sides, housed between the caps.
         let side = Box([t, depth, dims.innerHeight])
-        side.translated(z: t).inPart(part("Left side", tint: 2))
-        side.translated(x: width - t, z: t).inPart(part("Right side", tint: 3))
+        side.translated(z: t)
+            .recordingCut(into: cutReg, name: "Side")
+            .inPart(part("Left side", tint: 2))
+        side.translated(x: width - t, z: t)
+            .recordingCut(into: cutReg, name: "Side")
+            .inPart(part("Right side", tint: 3))
 
-        // Back panel, set in one thickness so the interior reads flush.
-        Box([innerWidth, t, dims.innerHeight])
-            .translated(x: t, y: dims.innerDepth, z: t)
-            .inPart(part("Back", tint: 4))
+        // Back panel, set in one thickness so the interior reads flush. With
+        // `backRailHeight` it becomes two rails instead, one on the floor and
+        // one under the lid, with an open gap between them: the back is never
+        // seen, shoes want the airflow, the shorter pieces nest better, and
+        // each rail is glued to both side panels so each is its own shear panel.
+        if let rail = dims.backRailHeight {
+            for (index, z) in [t, t + dims.innerHeight - rail].enumerated() {
+                Box([innerWidth, t, rail])
+                    .translated(x: t, y: dims.innerDepth, z: z)
+                    .recordingCut(into: cutReg, name: "Back rail \(boxTag)")
+                    .inPart(part("Back rail \(index == 0 ? "lower" : "upper")", tint: 4))
+            }
+        } else {
+            Box([innerWidth, t, dims.innerHeight])
+                .translated(x: t, y: dims.innerDepth, z: t)
+                .recordingCut(into: cutReg, name: "Back \(boxTag)")
+                .inPart(part("Back", tint: 4))
+        }
+
+        // Front panel, set into the opening with its face flush with the
+        // carcass front edges, floating on `frontPanelGap` all round. Plain
+        // ply for now; the woven rattan in the README can replace it later.
+        if let front = dims.frontPanelThickness {
+            let gap = dims.frontPanelGap
+            Box([innerWidth - 2 * gap, front, dims.innerHeight - 2 * gap])
+                .translated(x: t + gap, y: 0, z: t + gap)
+                .recordingCut(
+                    into: cutReg, name: "Front panel \(boxTag)",
+                    notes: "Inset, \(fmt(gap)) mm clearance all round"
+                )
+                .inPart(part("Front", tint: 5))
+        }
 
         if hinged {
             hinges
+            trayBoards
         }
     }
 
@@ -82,9 +175,13 @@ struct Carcass: Geometry3D {
     private var hinges: any Geometry3D {
         let hinge = FlipDrawerHinge()
 
+        // Set back by the front's thickness so the front closes flush with the
+        // carcass face. With no front panel specified, one carcass thickness is
+        // the stand-in.
+        let setback = dims.frontPanelThickness ?? dims.t1
         let plate = hinge
             .rotated(y: 90°)
-            .translated(y: dims.t1 - hinge.mountEdgeY, z: dims.t1 + hinge.frontReach)
+            .translated(y: setback - hinge.mountEdgeY, z: dims.t1 + hinge.frontReach)
 
         return Union {
             plate.translated(x: dims.t1) // left side, growing inwards
