@@ -36,7 +36,7 @@ struct Cabinet: Geometry3D {
             .adding {
                 sidePanel.translated(x: outerWidth - t1) // right
 
-                BackPlate(width: innerWidth, thickness: t1, height: backHeight - t1)
+                BackPlate(width: innerWidth, thickness: t1, height: backHeight - t1, slotZ: dims.backPlateSlotZ)
                     .translated(x: t1, y: innerDepth, z: t1)
 
                 Shelf(width: innerWidth, depth: outerDepth, thickness: t1) // shelf 1 (bottom)

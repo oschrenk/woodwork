@@ -213,8 +213,12 @@ await Model("caddy") {
     }
 
     // Back plate (between sides). Sits on top of the bottom plate.
-    BackPlate(width: innerWidth, thickness: t1, height: backHeight - t1)
-        .recordingCut(in: cutReg, name: "Back plate")
+    BackPlate(width: innerWidth, thickness: t1, height: backHeight - t1, slotZ: dims.backPlateSlotZ)
+        .recordingCut(
+            in: cutReg,
+            name: "Back plate",
+            notes: "3 cable slots 6 mm wide (150 mm centre, 100 mm outer at 50 mm from each edge), 15 mm below shelf 2; 3 mm round-over on the inside face"
+        )
         .withMaterial(color: ral240_80_15, metallicness: 0, roughness: 0.85)
         .translated(x: t1, y: innerDepth, z: t1)
         .inPart(backPlatePart)

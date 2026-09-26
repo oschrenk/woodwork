@@ -13,6 +13,7 @@ struct CaddyDimensions {
     let casterHeight: Double // overall caster height (plate top → wheel bottom)
     let frontInset: Double // gear stand-off from front edge
     let topShelfDepth: Double // depth of top shelf
+    let backPlateSlotGap: Double // shelf 2 underside to back-plate slot centreline
 
     init(
         topShelfDepth: Double = 254.0, // same as wooden box from cemaco
@@ -25,7 +26,8 @@ struct CaddyDimensions {
         shelf3TopGap: Double = 110.0, // clearance for wooden box (105 mm) + 5 mm slack
         skirtHeight: Double = 24.0,
         casterHeight: Double = 44.5,
-        frontInset: Double = 25.0
+        frontInset: Double = 25.0,
+        backPlateSlotGap: Double = 15.0
     ) {
         self.topShelfDepth = topShelfDepth
         self.t1 = t1
@@ -38,6 +40,7 @@ struct CaddyDimensions {
         self.skirtHeight = skirtHeight
         self.casterHeight = casterHeight
         self.frontInset = frontInset
+        self.backPlateSlotGap = backPlateSlotGap
     }
 
     // Derived
@@ -63,6 +66,13 @@ struct CaddyDimensions {
     /// Top surface of shelf 3 — sits below shelf 4 with `shelf3TopGap` of clearance.
     var shelf3Z: Double {
         shelf4Z - t1 - shelf3TopGap
+    }
+
+    /// Centreline of the back plate's cable slot, in the back plate's own
+    /// coordinates. The plate's bottom sits on shelf 1, at world z = `t1`, so
+    /// this is `backPlateSlotGap` below shelf 2's underside, minus that offset.
+    var backPlateSlotZ: Double {
+        (shelf2Z - t1 - backPlateSlotGap) - t1
     }
 
     var lipHeight: Double {
