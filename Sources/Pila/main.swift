@@ -9,7 +9,7 @@ let dims = PilaDimensions()
 // -y — away from both walls, toward whoever is standing at the pila.
 
 // Self-check: the lid has to slide under the spout. Printed every build so a
-// change to the falls or the slat thickness cannot silently reintroduce a clash.
+// change to the falls or the deck thickness cannot silently reintroduce a clash.
 print(
     String(
         format: "Spout headroom: deck top %.1f mm, spout underside %.1f mm → %.1f mm clear%@",

@@ -82,9 +82,11 @@ struct PilaDimensions {
     let spoutClearance: Double // margin around the spout when notching the lid
 
     // Tapadera — the wooden lid, covering the whole block
+    let solidDeck: Bool // one panel instead of slats — the client's call. The
+    // slat geometry stays put so the decision can be reversed
     let slatCount: Int
     let slatWidth: Double
-    let slatThickness: Double
+    let deckThickness: Double // one slat, or the solid panel
     let cleatWidth: Double
     let cleatMinHeight: Double // clearance at the low corner, over wet concrete
     let lidOverhang: Double // oversail on left, right and front
@@ -117,17 +119,23 @@ struct PilaDimensions {
         // expect to deal with the collision.
         spoutTipDrop: Double = 0.0,
         spoutClearance: Double = 15.0,
+        solidDeck: Bool = true,
         slatCount: Int = 10,
         slatWidth: Double = 70.0,
+        // 9.5 so the deck comes off the same sheet as the banco and shoerack
+        // fronts. Provisional: it is a cover at this thickness, not a surface.
+        // Over the 450 mm cleat spacing it deflects about 10 mm under a person
+        // against 2.5 mm at 15 mm, so swap it if the client ever leans on it.
+        //
         // The spout sits at y-max, where the y-fall makes the deck highest, so
-        // every mm of slat thickness comes straight off the headroom under it.
-        // 12 mm calculates fine, but the species is not settled yet — 15 mm
-        // leaves margin for softer or wetter stock than assumed.
-        slatThickness: Double = 15.0,
+        // every mm of deck thickness comes straight off the headroom under it —
+        // thinner buys clearance, thicker spends it one for one.
+        deckThickness: Double = 9.5,
         cleatWidth: Double = 35.0,
         // 10 rather than 15, for the same reason. Still a real air gap.
         cleatMinHeight: Double = 10.0,
-        lidOverhang: Double = 15.0,
+        // 10 gives a 1020 × 780 panel, the size the client asked for.
+        lidOverhang: Double = 10.0,
         dripGrooveInset: Double = 8.0,
         dripGrooveWidth: Double = 3.0,
         dripGrooveDepth: Double = 4.0,
@@ -153,9 +161,10 @@ struct PilaDimensions {
         self.spoutReach = spoutReach
         self.spoutTipDrop = spoutTipDrop
         self.spoutClearance = spoutClearance
+        self.solidDeck = solidDeck
         self.slatCount = slatCount
         self.slatWidth = slatWidth
-        self.slatThickness = slatThickness
+        self.deckThickness = deckThickness
         self.cleatWidth = cleatWidth
         self.cleatMinHeight = cleatMinHeight
         self.lidOverhang = lidOverhang
@@ -261,7 +270,7 @@ struct PilaDimensions {
     /// Top of the deck directly under the spout, measured above the block.
     /// Highest along the spout's reach, so this is the number that has to clear.
     var deckTopUnderSpout: Double {
-        cleatHeight(x: spoutLocalX, y: lidDepth) + slatThickness
+        cleatHeight(x: spoutLocalX, y: lidDepth) + deckThickness
     }
 
     /// Headroom between the deck and the spout arm. Negative means they collide

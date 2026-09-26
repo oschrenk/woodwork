@@ -12,7 +12,7 @@ struct Tapadera: Geometry3D {
     let dims: PilaDimensions
 
     var body: any Geometry3D {
-        SlatDeck(dims: dims)
+        Deck(dims: dims)
             .adding {
                 // Cleats span the block only — they have to bear on it. The
                 // deck oversails them at the front and the right.
@@ -34,7 +34,7 @@ struct Tapadera: Geometry3D {
                     Box([
                         dims.spoutNotchWidth,
                         dims.spoutNotchDepth,
-                        dims.cleatHeight(x: 0, y: dims.lidDepth) + dims.slatThickness * 3,
+                        dims.cleatHeight(x: 0, y: dims.lidDepth) + dims.deckThickness * 3,
                     ])
                     .translated(
                         x: dims.spoutLocalX - dims.spoutNotchWidth / 2,
@@ -45,33 +45,34 @@ struct Tapadera: Geometry3D {
     }
 }
 
-/// The slats, laid across the depth and tilted onto the cleat plane.
-struct SlatDeck: Geometry3D {
+/// The deck, tilted onto the cleat plane: either one solid panel or slats laid
+/// across the depth.
+///
+/// The client asked for a single 1020 × 780 panel, so `solidDeck` is on. That
+/// changes three things beyond the shape. Rain no longer falls through into the
+/// basins, so the whole surface sheds to the two low edges and the drip grooves
+/// below earn their keep. The spout basin can no longer be filled with the lid
+/// on. And a panel this wide moves as one piece, so how it is fixed to the
+/// cleats matters — see `Docs/Pila/TODO.md`.
+struct Deck: Geometry3D {
     let dims: PilaDimensions
 
     var body: any Geometry3D {
-        let deck = Union {
+        let panel = Box([dims.lidWidth, dims.lidDepth, dims.deckThickness])
+        let slats = Union {
             for i in 0..<dims.slatCount {
-                Box([dims.lidWidth, dims.slatWidth, dims.slatThickness])
+                Box([dims.lidWidth, dims.slatWidth, dims.deckThickness])
                     .translated(y: dims.slatPitch * Double(i))
             }
         }
+        let deck = dims.solidDeck ? drippingEdges(panel) : slats
 
-        // No drip grooves. On a *slatted* deck they earn almost nothing: water
-        // travels at most 35 mm before reaching a 9.4 mm gap and dropping into
-        // the basin, so only the front slat ever sheds along an edge — roughly
-        // 9% of the rain. The two side grooves would also run cross-grain and
-        // land 8 mm from the thirstiest end grain on the lid.
+        // Drip grooves belong to the solid deck only — see `drippingEdges`.
+        // On a *slatted* deck they earn almost nothing: water travels at most
+        // 35 mm before reaching a gap and dropping into the basin, so only the
+        // front slat ever sheds along an edge, roughly 9% of the rain.
         //
-        // **If this ever becomes a full solid lid, put them back.** Then water
-        // genuinely does sheet across the surface to the edges, and a groove
-        // 8 mm in from each overhang edge (3 mm wide × 4 mm deep, cut in the
-        // underside before tilting) stops it curling around the edge and
-        // tracking back inward. `dripGrooveInset/Width/Depth` are still in
-        // `PilaDimensions` for exactly that case — see the git history of this
-        // file for the geometry.
-        //
-        // The cleats keep their bevel regardless. That answers a different and
+        // The cleats keep their bevel either way. That answers a different and
         // real path: water running down a cleat's side, curling under a square
         // bottom edge, into the one interface that must stay dry.
 
@@ -82,6 +83,31 @@ struct SlatDeck: Geometry3D {
             .translated(x: -dims.lidLeftOverhang, y: -dims.lidFrontOverhang)
             .rotated(x: dims.lidSlopeY, y: dims.lidSlopeX)
             .translated(z: dims.cleatHeight(x: 0, y: 0))
+    }
+
+    /// Two drip grooves in the underside, along the edges water actually
+    /// leaves by: the right edge (x max) and the front edge (y min), which are
+    /// the low sides of the diagonal fall. Without them a sheet of water curls
+    /// around the arris and tracks back inboard along the underside, which is
+    /// the face that has to stay dry.
+    ///
+    /// The left edge is the high side and the back is higher still, so neither
+    /// sheds enough to be worth cutting cross-grain for.
+    ///
+    /// Cut before the deck is tilted, so the groove is square to the board.
+    private func drippingEdges(_ panel: any Geometry3D) -> any Geometry3D {
+        let inset = dims.dripGrooveInset
+        let w = dims.dripGrooveWidth
+        let d = dims.dripGrooveDepth
+
+        return panel.subtracting {
+            // Right edge, running the depth of the lid.
+            Box([w, dims.lidDepth, d])
+                .translated(x: dims.lidWidth - inset - w)
+            // Front edge, running the width.
+            Box([dims.lidWidth, w, d])
+                .translated(y: inset)
+        }
     }
 }
 
