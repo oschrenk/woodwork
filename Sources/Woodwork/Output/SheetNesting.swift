@@ -306,5 +306,6 @@ public func writeSheetSVG(
     svg += "⟳ marks a piece laid across the sheet rather than along it — check grain before cutting.</text>\n"
     svg += "</svg>\n"
 
+    try makeParentDirectory(of: path)
     try svg.write(toFile: path, atomically: true, encoding: .utf8)
 }
