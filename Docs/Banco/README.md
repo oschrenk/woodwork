@@ -6,7 +6,7 @@ A rolling plywood seat box. 560 × 560 × 340 mm, open at the front, fixed top.
 
 - Outside 560 (w) × 560 (d) × 340 (h) mm, excluding casters
 - Seat height **453 mm** with the 113 mm casters — inside the 420–460 mm norm
-- 19 mm birch ply throughout, divider included — the whole box comes off one sheet
+- 19 mm ply throughout, divider included — two complete boxes come off one sheet
 - Wall boards are 308 mm tall: 302 mm of bearing height plus a 3 mm tongue at each end
 - About 17 kg bare at 680 kg/m³, around 20 kg with four casters
 
@@ -115,12 +115,15 @@ Four swivel casters, one per corner, 70 mm in from each edge.
 
 ## Material
 
-- **One 2440 × 1220 sheet of 19 mm**, 44% used, generated as `Build/Banco/Nesting-19mm-1.svg`
+- **Two complete boxes off one 2440 × 1220 sheet of 19 mm**, 88% used, generated as `Build/Banco/Nesting-19mm-1.svg`
+- It works because every part is 537.5–560 mm on its long side, so two sit side by side across the 1220 width. Six rows down the length — tops, bottoms, dividers, sides, sides, backs — end at 2383 mm
 - One thickness for every part, so one router bit serves every housing and there is no second sheet to buy for a single piece
-- No piece comes out rotated on the current layout, so grain runs the long way on every board
-- More than half the sheet is left over. Keep it whole: a second box would want most of another sheet, since the two 560 × 560 boards dominate the layout
-- BB/BB grade or better. Void-free core matters here: every joint is a housing or a lap cut into an edge, and a void under a tongue is a weak spot you cannot see
-- Shopping list in `Shopping.md`
+- No piece comes out rotated on the layout, so grain runs the long way on every board
+- Only 57 mm of sheet length is left over, so measure the sheet before cutting — undersize or out of square eats it. Leaving the two bottoms off puts 620 mm of slack back
+- The board is **Plywood Fenólico Film Amarillo**, 3/4" phenolic film-faced ply, not birch. It is formwork board, so void-free core matters more rather than less: every joint is a housing or a lap cut into an edge, and a void under a tongue is a weak spot you cannot see
+- Film blocks PVA. Sand it off the divider faces and the back wall faces where they sit in their housings
+- The 17 kg bare weight above is a birch figure. Core density is unconfirmed and a eucalyptus core will push it up
+- What to ask the supplier is in `Sourcing.md`, shopping list in `Shopping.md`
 
 ## Open
 

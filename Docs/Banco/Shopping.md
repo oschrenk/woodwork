@@ -1,16 +1,18 @@
 # Shopping list
 
-Everything needed to build one banco. Quantities are for a single box.
+Everything needed to build one banco. Quantities are for a single box, with
+one exception: the plywood sheet makes two.
 
 ## Plywood
 
-| Item | Size | Qty | Notes |
-|---|---|---|---|
-| Birch plywood, 19 mm | 2440 × 1220 sheet | 1 | Every part including the divider. 63% used |
+- **Plywood Fenólico Film Amarillo, 3/4"** — 1.22 × 2.44 m sheet, ×1 — yields **two** complete boxes, every part including the divider, 88% used
+- The 9.5 mm front panels are the only parts not on that sheet. Two of them take 10% of a sheet, so cut them from an offcut
+- One thickness for the whole carcass. One router bit serves every housing, and there is no second sheet to buy for a single piece
+- Formwork board, not furniture board. Void-free core matters more here, not less — every joint is a housing or a lap cut into an edge, and a void under a tongue is a weak spot you cannot see
+- Film blocks PVA. Sand it off the divider faces and the back wall faces where they sit in their housings
+- Nominal 3/4" is usually 17.5 or 18 mm. Confirm the real number before cutting, then re-run `task build:banco`
 
-One thickness for the whole box. One router bit serves every housing, and there is no second sheet to buy for a single piece.
-
-Ask for BB/BB grade or better. Void-free core matters here — every joint in this box is a housing or a lap cut into an edge, and a void under a tongue is a weak spot you cannot see.
+Supplier, prices and the full question list are in `Sourcing.md`.
 
 ## Casters
 
