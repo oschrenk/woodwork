@@ -55,6 +55,10 @@ tasks:
     cmds:
       - rm -rf Build/Shoerack
       - rm -f Docs/Shoerack/Cutlist.md
+      # The shared 9.5 mm sheet is written by this target too — see
+      # Sources/Shoerack/main.swift.
+      - rm -rf Build/Shared
+      - rm -f Docs/Shared/Cutlist.md
   build:pila:
     desc: Build and run the pila lid, producing Build/Pila/pila.3mf
     cmds:
