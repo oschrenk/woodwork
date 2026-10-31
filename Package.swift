@@ -15,7 +15,7 @@ let package = Package(
     ],
     dependencies: [
         // see https://github.com/tomasf/Cadova
-        .package(url: "https://github.com/tomasf/Cadova.git", exact: "1.0.1"),
+        .package(url: "https://github.com/tomasf/Cadova.git", exact: "1.2.0"),
         // see https://github.com/tomasf/Helical
         .package(url: "https://github.com/tomasf/Helical.git", exact: "1.1.0"),
     ],

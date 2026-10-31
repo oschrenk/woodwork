@@ -1,13 +1,13 @@
 {
-  "originHash" : "f0e855d697960cea54fd589ccaad03014495148a8b4276ac3581fed367826144",
+  "originHash" : "9d77dfcb641f860251b1277cb7dd1f4e893ef09fece44334e0ef96e7f145867b",
   "pins" : [
     {
       "identity" : "cadova",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tomasf/Cadova.git",
       "state" : {
-        "revision" : "a4cc1a1b85705acd422294e23f4e3c332ee6de22",
-        "version" : "1.0.1"
+        "revision" : "99e28032c9f0716e4f5c76f1fa57a871f11cb4cd",
+        "version" : "1.2.0"
       }
     },
     {
