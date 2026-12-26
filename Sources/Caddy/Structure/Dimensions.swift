@@ -1,4 +1,4 @@
-/// Primary and derived dimensions for the caddy in millimeters.
+/// As-built dimensions for the caddy in millimeters. The cabinet exists, so a figure changed here does not change the object.
 struct CaddyDimensions {
     // Inputs
     // ---------------
