@@ -58,6 +58,7 @@ await Model("caddy") {
     let magicKeyboardPart = Part("Magic Keyboard")
     let magicTrackpadPart = Part("Magic Trackpad")
     let profilePart = Part("Aluminium profile")
+    let rackPart = Part("RackMate T0")
 
     // Colors
     let ral3015 = Color(hex: "E5A4B2") // light pink
@@ -337,6 +338,30 @@ await Model("caddy") {
     pi.translated(x: piX, y: frontInset, z: shelf1Z).inPart(gearPart)
     ups.withMaterial(color: Color(hex: "2A2A2A"), metallicness: 0, roughness: 0.3)
         .translated(x: upsX, y: frontInset, z: shelf1Z).inPart(gearPart)
+
+    // Shares bay 1 with the Unas, the pi rack and the UPS — toggle one part off.
+    let rack = RackMateT0()
+    rack.translated(x: t1, y: frontInset, z: shelf1Z).inPart(rackPart)
+
+    print("RackMate T0: \(rack.width) × \(rack.depth) × \(rack.height) mm, \(rack.bodyHeight) mm with the handles off")
+    print("  spare inside the cabinet: \(innerWidth - rack.width) mm in x, \(innerDepth - rack.depth) mm in y")
+    for (name, floorZ, ceilingZ) in [
+        ("bay 1", shelf1Z, shelf2Z - t1),
+        ("bay 2", shelf2Z, shelf3Z - t1),
+        ("bay 3", shelf3Z, shelf4Z - t1),
+    ] {
+        let clear = ceilingZ - floorZ
+        let verdict: String
+        if clear >= rack.height {
+            verdict = "fits"
+        } else if clear >= rack.bodyHeight {
+            verdict = "fits with the handles off, \(clear - rack.bodyHeight) mm to spare — \(rack.height - clear) mm short with them on"
+        } else {
+            verdict = "\(rack.bodyHeight - clear) mm too short even with the handles off"
+        }
+        print("  \(name): \(clear) mm clear — \(verdict)")
+    }
+    print("  on shelf 4: open above — fits")
 
     // Power cable: exits the right side of the UPS, runs back along the
     // shelf, then up and out through the grommet in the back plate.
